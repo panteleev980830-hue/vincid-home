@@ -1,0 +1,167 @@
+{
+  "brochureMeta": {
+    "brand": "VINCID HOME",
+    "subtitle": "АВТОРСКА КЕРАМИКА & ДЕКОР",
+    "editionBanner": "ДИГИТАЛЕН АВТОРСКИ КАТАЛОГ • СЕЗОННА БРОШУРА • ИЗДАНИЕ №18 (14.12 – 20.12)",
+    "heroBadge": "АВТОРСКИ КАТАЛОГ • ИЗДАНИЕ №18",
+    "totalPages": 28,
+    "defaultTracker": "Стр. 01–04 от 28 • Авторски колекции"
+  },
+  "glazePalette": [
+    { "name": "Мента", "hex": "#3EB489" },
+    { "name": "Морска пяна", "hex": "#CFECE0" },
+    { "name": "Капучино", "hex": "#7B4B2A" },
+    { "name": "Суров лен", "hex": "#EAE0D1" }
+  ],
+  "categoryPills": [
+    { "id": "all", "label": "НАЧАЛО" },
+    { "id": "brochure", "label": "КАТАЛОГ-БРОШУРА", "icon": "bookOpen" },
+    { "id": "cups", "label": "АВТОРСКИ ЧАШИ" },
+    { "id": "bowls", "label": "КУПИ ЗА САЛАТА & ПЛОДОВЕ" },
+    { "id": "dinnerware", "label": "СЕРВИЗИ ЗА ХРАНЕНЕ" },
+    { "id": "decor", "label": "ДЕКОРАЦИЯ" }
+  ],
+  "circularCategories": [
+    { "id": "cups", "title": "Авторски чаши", "countLabel": "6 модела", "icon": "cup" },
+    { "id": "bowls", "title": "Купи за салата", "countLabel": "4 модела", "icon": "bowl" },
+    { "id": "dinnerware", "title": "Сервизи за хранене", "countLabel": "5 комплекта", "icon": "plates" },
+    { "id": "decor", "title": "Домашна декорация", "countLabel": "5 модела", "icon": "vase" }
+  ],
+  "featuredProducts": [
+    {
+      "id": "vh-cup-01",
+      "code": "VH-18-01",
+      "category": "cups",
+      "categoryName": "Авторски чаши",
+      "title": "Авторска керамична чаша 'Vincid'",
+      "priceLabel": "Каталожна цена",
+      "priceValue": "24.90 лв.",
+      "badge": "Ръчна изработка",
+      "swipeTag": "Плъзни за цвят",
+      "swatches": [
+        { "name": "Мента", "hex": "#3EB489", "slideIndex": 0 },
+        { "name": "Капучино", "hex": "#7B4B2A", "slideIndex": 1 },
+        { "name": "Лате", "hex": "#E6D5C1", "slideIndex": 2 }
+      ],
+      "slides": [
+        { "src": "assets/images/cup-vincid.jpg", "variant": "Глазура Мента" },
+        { "src": "assets/images/cup-cappuccino.jpg", "variant": "Топло Капучино" },
+        { "src": "assets/images/cup-latte.jpg", "variant": "Лате Крем" },
+        { "src": "assets/images/cup-detail.jpg", "variant": "Детайл глазура" }
+      ],
+      "specs": "Обем: 260 мл • Високотемпературна каменина (1240°C) • Безопасна за съдомиялна",
+      "description": "Ръчно източена на грънчарско колело чаша за капучино или билков чай. Нежна пръскана ментова глазура прелива в топла сурова каменина в основата."
+    },
+    {
+      "id": "vh-bowl-02",
+      "code": "VH-18-02",
+      "category": "bowls",
+      "categoryName": "Купи за салата",
+      "title": "Купа за салата & плодове 'Vincid Earth'",
+      "priceLabel": "Каталожна цена",
+      "priceValue": "39.00 лв.",
+      "badge": "Ръчна изработка",
+      "swipeTag": "Плъзни за вариант",
+      "swatches": [
+        { "name": "Мента", "hex": "#3EB489", "slideIndex": 0 },
+        { "name": "Капучино", "hex": "#7B4B2A", "slideIndex": 1 },
+        { "name": "Трапеза", "hex": "#B58563", "slideIndex": 2 }
+      ],
+      "slides": [
+        { "src": "assets/images/bowl-earth.jpg", "variant": "Мента & Каменина" },
+        { "src": "assets/images/bowl-cappuccino.jpg", "variant": "Топло Капучино" },
+        { "src": "assets/images/hero-collection.jpg", "variant": "Сезонна трапеза" }
+      ],
+      "specs": "Диаметър: 26 см • Дълбочина: 9.5 см • Натурална каменина и глазура",
+      "description": "Голяма органична купа за свежи салати и сезонни плодове. Гланцова вътрешност и тактилна външна повърхност от топла сурова каменина."
+    },
+    {
+      "id": "vh-set-03",
+      "code": "VH-18-03",
+      "category": "dinnerware",
+      "categoryName": "Сервизи за хранене",
+      "title": "Сервиз за хранене 'Vincid Table'",
+      "priceLabel": "Каталожна цена",
+      "priceValue": "128.00 лв.",
+      "badge": "Ръчна изработка",
+      "swipeTag": "Плъзни за вариант",
+      "swatches": [
+        { "name": "Мента", "hex": "#3EB489", "slideIndex": 0 },
+        { "name": "Лате", "hex": "#E6D5C1", "slideIndex": 1 },
+        { "name": "Колекция", "hex": "#7B4B2A", "slideIndex": 2 }
+      ],
+      "slides": [
+        { "src": "assets/images/dinnerware-set.jpg", "variant": "Мента & Капучино" },
+        { "src": "assets/images/dinnerware-latte.jpg", "variant": "Лате & Лен" },
+        { "src": "assets/images/hero-collection.jpg", "variant": "Пълна колекция" }
+      ],
+      "specs": "Комплект от 6 части за двама • Основни и десертни чинии + купи",
+      "description": "Авторски сервиз за хранене с органични форми и фин ръчно изпечен ръб в тон капучино. Създаден за бавни утрини и празнична трапеза."
+    },
+    {
+      "id": "vh-vase-04",
+      "code": "VH-18-04",
+      "category": "decor",
+      "categoryName": "Домашна декорация",
+      "title": "Декоративна ваза 'Vincid Botanica'",
+      "priceLabel": "Каталожна цена",
+      "priceValue": "46.00 лв.",
+      "badge": "Ръчна изработка",
+      "swipeTag": "Плъзни за детайл",
+      "swatches": [
+        { "name": "Мента", "hex": "#3EB489", "slideIndex": 0 },
+        { "name": "Ателие", "hex": "#7B4B2A", "slideIndex": 1 },
+        { "name": "Текстура", "hex": "#C7A283", "slideIndex": 2 }
+      ],
+      "slides": [
+        { "src": "assets/images/vase-botanica.jpg", "variant": "Морска Мента" },
+        { "src": "assets/images/lookbook-atelier.jpg", "variant": "Ателие селекция" },
+        { "src": "assets/images/cup-detail.jpg", "variant": "Текстура каменина" }
+      ],
+      "specs": "Височина: 22 см • Матова сурова глина и ментова глазура",
+      "description": "Скулптурна керамична ваза за сухи или свежи ботанически клонки. Всеки екземпляр носи неповторимия почерк на ръчното формоване."
+    }
+  ],
+  "seasonalSpread": [
+    {
+      "id": "vh-duo-05",
+      "code": "VH-18-05",
+      "category": "cups",
+      "categoryName": "Авторски чаши",
+      "title": "Комплект чаши за еспресо 'Duo'",
+      "priceLabel": "Каталожна цена",
+      "priceValue": "42.00 лв.",
+      "badge": "Сезонна серия",
+      "slides": [
+        { "src": "assets/images/cup-cappuccino.jpg", "variant": "Капучино глазура" },
+        { "src": "assets/images/cup-latte.jpg", "variant": "Лате крем" }
+      ],
+      "swatches": [
+        { "name": "Капучино", "hex": "#7B4B2A", "slideIndex": 0 },
+        { "name": "Лате", "hex": "#E6D5C1", "slideIndex": 1 }
+      ],
+      "specs": "2 × 110 мл • Каменина с топла капучино глазура",
+      "description": "Компактен комплект от две еспресо чаши, създадени да задържат аромата и топлината на сутрешното кафе."
+    },
+    {
+      "id": "vh-platter-06",
+      "code": "VH-18-06",
+      "category": "dinnerware",
+      "categoryName": "Сервизи за хранене",
+      "title": "Керамично плато 'Linen Mint'",
+      "priceLabel": "Каталожна цена",
+      "priceValue": "34.00 лв.",
+      "badge": "Лимитиран тираж",
+      "slides": [
+        { "src": "assets/images/dinnerware-latte.jpg", "variant": "Лате & Капучино" },
+        { "src": "assets/images/dinnerware-set.jpg", "variant": "Мента & Каменина" }
+      ],
+      "swatches": [
+        { "name": "Лате", "hex": "#E6D5C1", "slideIndex": 0 },
+        { "name": "Мента", "hex": "#3EB489", "slideIndex": 1 }
+      ],
+      "specs": "Овал 31 × 19 см • Глазура овесено лате и ръб капучино",
+      "description": "Елегантно плато за поднасяне на плодове, сирена или домашни сладкиши с естествена каменна текстура."
+    }
+  ]
+}

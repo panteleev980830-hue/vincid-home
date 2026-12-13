@@ -1,0 +1,641 @@
+/* Smooth Accordion Search Drawer (Grid Row Transition) */
+.search-bar-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--mint-tint);
+  border-bottom: 0 solid var(--border-mint);
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.search-bar-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+  border-bottom-width: 1px;
+}
+
+.search-bar-inner {
+  overflow: hidden;
+  padding: 0 32px;
+  transition: padding 0.26s ease;
+}
+
+.search-bar-panel.is-open .search-bar-inner {
+  padding: 10px 32px;
+}
+
+.search-input-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  border: 1px solid var(--border-mint);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  color: var(--cap-primary);
+}
+
+.search-input-wrap input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13.5px;
+  background: transparent;
+}
+
+.search-clear-btn {
+  border: none;
+  background: transparent;
+  color: var(--cap-muted);
+  font-size: 14px;
+  padding: 2px 6px;
+}
+
+/* Catalog Section Header */
+.catalog-section {
+  padding: 20px 0 12px;
+}
+
+.section-header {
+  padding: 0 32px 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--mint-deep);
+  margin-bottom: 3px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--cap-espresso);
+  line-height: 1.08;
+}
+
+.filter-reset-btn {
+  display: none;
+  border: 1px solid var(--border-mint);
+  background: var(--mint-tint);
+  color: var(--mint-deep);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.filter-reset-btn.is-visible {
+  display: inline-flex;
+}
+
+.swipe-helper-text {
+  margin: 2px 32px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cap-primary);
+}
+
+/* Horizontal Snap Product Rail (3.3 Cards on PC, 2.2 Cards on Mobile — Zero Arrows) */
+.product-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 29.5%;
+  gap: 18px;
+  padding: 6px 32px 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+
+.product-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.product-card {
+  scroll-snap-align: start;
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Zero-Arrow Touch Swipe Card Media */
+.card-media {
+  position: relative;
+  aspect-ratio: 4 / 4.25;
+  overflow: hidden;
+  background: var(--latte-cream);
+  touch-action: pan-y;
+}
+
+.slides-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.slide-item {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.swipe-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(252, 249, 244, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--cap-espresso);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  border: 1px solid rgba(123, 75, 42, 0.12);
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.26); }
+  100% { transform: scale(1); }
+}
+
+.card-fav-btn {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(123, 75, 42, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--cap-primary);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  z-index: 2;
+  transition: transform 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.card-fav-btn:hover {
+  transform: scale(1.08);
+}
+
+.card-fav-btn.is-saved {
+  color: #C94A4A;
+  background: #FFF3F3;
+}
+
+.card-fav-btn.is-popping {
+  animation: heartPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swipe-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(45, 26, 14, 0.52);
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.swipe-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.52);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.swipe-dot.is-active {
+  width: 15px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+}
+
+/* Card Body & Editorial Price Block */
+.card-body {
+  padding: 13px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 7px;
+}
+
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(45, 26, 14, 0.18);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45);
+  padding: 0;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.swatch-btn.is-active {
+  transform: scale(1.1);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), 0 0 0 2px #fff, 0 0 0 3.5px var(--mint-primary);
+}
+
+.swatch-caption {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--cap-muted);
+  margin-left: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--cap-espresso);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 37px;
+}
+
+.price-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.price-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.price-kicker {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cap-muted);
+}
+
+.card-price {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--cap-primary);
+  white-space: nowrap;
+}
+
+.craft-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--mint-seafoam);
+  color: var(--mint-deep);
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.card-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 7px;
+}
+
+.btn-outline {
+  min-width: 0;
+  border: 1px solid rgba(123, 75, 42, 0.32);
+  background: transparent;
+  color: var(--cap-espresso);
+  border-radius: 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 9px 6px;
+  white-space: nowrap;
+  text-align: center;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-outline:hover {
+  background: var(--latte-cream);
+  border-color: var(--cap-primary);
+}
+
+.btn-mint {
+  min-width: 0;
+  border: 1px solid rgba(62, 180, 137, 0.44);
+  background: linear-gradient(135deg, #DCF3E9 0%, #CBEEDD 100%);
+  color: var(--mint-deep);
+  border-radius: 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 9px 6px;
+  white-space: nowrap;
+  text-align: center;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.btn-mint:hover {
+  background: var(--mint-primary);
+  color: #fff;
+}
+
+/* Spread III: Atelier Lookbook & Seasonal Accents */
+.atelier-spread {
+  margin: 14px 32px 24px;
+  padding: 28px 30px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--latte-cream) 0%, #FBF8F3 58%, var(--mint-tint) 100%);
+  border: 1px solid var(--border-soft);
+}
+
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.lookbook-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 14px 30px rgba(45, 26, 14, 0.11);
+  aspect-ratio: 4 / 3;
+}
+
+.lookbook-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lookbook-quote {
+  margin: 12px 0 16px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.28;
+  color: var(--cap-espresso);
+}
+
+.craft-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.craft-pillar {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+}
+
+.craft-pillar strong {
+  display: block;
+  font-size: 12px;
+  color: var(--mint-deep);
+}
+
+.craft-pillar span {
+  font-size: 10.5px;
+  color: var(--cap-muted);
+}
+
+.spread-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.mini-card {
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  box-shadow: var(--shadow-card);
+}
+
+.mini-card-media {
+  overflow: hidden;
+  background: var(--latte-cream);
+}
+
+.mini-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mini-card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Spread IV: Studio Colophon */
+.studio-note {
+  margin: 0 32px 12px;
+  padding: 26px 30px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #EAF7F1 0%, #F7EFE5 100%);
+  border: 1px solid var(--border-mint);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.studio-note h3 {
+  margin: 4px 0 7px;
+  font-family: var(--font-serif);
+  font-size: 27px;
+  color: var(--cap-espresso);
+}
+
+.studio-note p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--cap-muted);
+  max-width: 640px;
+}
+
+/* Single Deduplicated Compact Card & Spread Rules via @container */
+@container brochure (max-width: 720px) {
+  .search-bar-inner,
+  .section-header {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .search-bar-panel.is-open .search-bar-inner {
+    padding: 8px 14px 10px;
+  }
+
+  .section-title {
+    font-size: 23px;
+  }
+
+  .swipe-helper-text {
+    margin: 2px 14px 10px;
+    font-size: 11.5px;
+  }
+
+  .product-rail {
+    grid-auto-columns: 44.6%;
+    gap: 9px;
+    padding: 4px 12px 16px;
+  }
+
+  .card-body {
+    padding: 9px 8px 10px;
+    gap: 5px;
+  }
+
+  .swipe-tag {
+    top: 7px;
+    left: 6px;
+    padding: 3px 7px;
+    font-size: 8.5px;
+  }
+
+  .card-fav-btn {
+    top: 6px;
+    right: 6px;
+    width: 25px;
+    height: 25px;
+  }
+
+  .swatch-btn {
+    width: 15px;
+    height: 15px;
+  }
+
+  .swatch-caption {
+    font-size: 9px;
+  }
+
+  .card-title {
+    font-size: 12px;
+    min-height: 31px;
+  }
+
+  .price-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .card-price {
+    font-size: 17.5px;
+  }
+
+  .card-actions {
+    gap: 4px;
+  }
+
+  .btn-outline,
+  .btn-mint {
+    font-size: 9.4px;
+    letter-spacing: -0.02em;
+    padding: 7px 2px;
+    border-radius: 9px;
+  }
+
+  .atelier-spread {
+    margin: 8px 14px 16px;
+    padding: 16px 14px;
+  }
+
+  .lookbook-grid,
+  .spread-grid,
+  .mini-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .lookbook-quote {
+    font-size: 19px;
+  }
+
+  .studio-note {
+    margin: 0 14px 14px;
+    padding: 18px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Mint Green Palette */
+  --mint-primary: #3EB489;
+  --mint-hover: #2E9A73;
+  --mint-deep: #1D6449;
+  --mint-sage: #7EC7AC;
+  --mint-seafoam: #E2F3EB;
+  --mint-tint: #F2FAF6;
+
+  /* Warm Cappuccino, Stoneware & Linen Palette */
+  --cap-primary: #7B4B2A;
+  --cap-espresso: #2D1A0E;
+  --cap-muted: #6E5442;
+  --cap-clay: #A87352;
+  --cap-almond: #C8A385;
+  --latte-cream: #F6EFE6;
+  --latte-deep: #EBE0D0;
+  --linen-bg: #FCF9F4;
+  --backdrop-paper: #ECE3D6;
+  --card-bg: #FFFFFF;
+
+  /* Borders & Elevation */
+  --border-soft: rgba(123, 75, 42, 0.13);
+  --border-mint: rgba(62, 180, 137, 0.34);
+  --shadow-editorial: 0 22px 60px rgba(45, 26, 14, 0.09);
+  --shadow-card: 0 8px 24px rgba(45, 26, 14, 0.06);
+  --shadow-card-hover: 0 14px 34px rgba(45, 26, 14, 0.11);
+  --shadow-mint: 0 10px 24px rgba(62, 180, 137, 0.28);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: "locl" 1;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(226, 243, 235, 0.72), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(235, 224, 208, 0.8), transparent 45%),
+    var(--backdrop-paper);
+  color: var(--cap-espresso);
+  line-height: 1.48;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
